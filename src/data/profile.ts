@@ -1,21 +1,26 @@
-export interface ExperienceItem {
-  company: string;
-  role: string;
-  duration: string;
-  location: string;
-  description: string;
-  responsibilities: string[];
-  achievements: string[];
-}
-
 export interface ProjectItem {
+  id: string;
   title: string;
-  description: string;
-  image: string;
+  category: string;
+  problem: string;
+  implementation: string;
+  achievements: string[];
   technologies: string[];
   github: string;
-  live: string;
-  featured: boolean;
+  live?: string;
+}
+
+export interface SkillGroup {
+  category:
+    | "Programming Languages"
+    | "Backend Development"
+    | "Frontend Development"
+    | "Databases"
+    | "Cloud & DevOps"
+    | "AI & Machine Learning"
+    | "Computer Science Fundamentals"
+    | "Developer Tools";
+  items: string[];
 }
 
 export interface EducationItem {
@@ -30,323 +35,256 @@ export interface CertificationItem {
   name: string;
   issuer: string;
   date: string;
-  link: string;
-}
-
-export interface AchievementItem {
-  title: string;
-  category: "Award" | "Competition" | "Leadership" | "Publication";
-  description: string;
-  stat?: {
-    value: string;
-    label: string;
-  };
-}
-
-export interface InterestItem {
-  name: string;
-  icon: string;
-  description: string;
-}
-
-export interface LanguageItem {
-  name: string;
-  proficiency: string;
-  percentage: number;
-}
-
-export interface SkillItem {
-  name: string;
-  level: number; // 0 to 100
-  category: "Full Stack" | "Database" | "AI" | "Testing" | "IDE";
 }
 
 export interface Profile {
   fullName: string;
-  title: string;
-  tagline: string;
-  email: string;
-  phone: string;
+  shortName: string;
+  headline: string;
+  status: string;
+  university: string;
+  degree: string;
+  cgpa: string;
+  primaryLanguage: string;
   location: string;
-  resumeUrl: string;
-  about: {
-    summary: string;
-    careerGoals: string;
-    strengths: string[];
-    philosophy: string;
-  };
-  skills: SkillItem[];
-  experience: ExperienceItem[];
+  email: string;
+  resumeNote: string;
+  summary: string;
+  skills: SkillGroup[];
   projects: ProjectItem[];
   education: EducationItem[];
   certifications: CertificationItem[];
-  achievements: AchievementItem[];
-  interests: InterestItem[];
-  languages: LanguageItem[];
+  languages: { name: string; proficiency: string }[];
   socials: {
     github: string;
     linkedin: string;
-    twitter?: string;
     portfolio: string;
   };
 }
 
 export const profileData: Profile = {
   fullName: "Bhavana Tarun Bala Anjani Kartikeya",
-  title: "Computer Science Engineering Student (AI & ML)",
-  tagline: "Building intelligent systems and machine learning architectures at KL University. Aspiring AI Engineer.",
-  email: "tarun.bhavana123@gmail.com",
-  phone: "+91 91827 78494",
+  shortName: "Kartikeya",
+  headline: "Software Engineering | Backend Development | Cloud & DevOps",
+  status: "Open to Internship Opportunities",
+  university: "KL University",
+  degree: "B.Tech Computer Science and Engineering",
+  cgpa: "9.81/10",
+  primaryLanguage: "Java",
   location: "Andhra Pradesh, India",
-  resumeUrl: "#",
-  about: {
-    summary: "Ambitious Computer Science & Engineering student at KL University specializing in Artificial Intelligence and Machine Learning. Possess a strong academic record (9.75 CGPA in 1st Year) combined with competitive coding skills and experience developing local machine learning classification models. Passionate about translating mathematical concepts into clean, performant software solutions.",
-    careerGoals: "To develop production-grade AI agentic workflows, contribute to high-performance deep learning models, and build robust software infrastructure for intelligent web ecosystems.",
-    strengths: [
-      "Algorithmic Problem Solving & C/C++",
-      "Machine Learning & Data Classification",
-      "Python Scripting & Data Science",
-      "Full-Stack Web Development Basics",
-      "Team Collaboration & Agile Methodologies"
-    ],
-    philosophy: "Perfect code is written at the intersection of mathematical clarity and clean logical structure. Continuous learning defines the master engineer."
-  },
+  email: "bhavanataruntarun@gmail.com",
+  resumeNote: "Use Print / Save PDF on this page to export a clean copy, or upload a finalized PDF to public/resume.pdf.",
+  summary:
+    "B.Tech Computer Science and Engineering student at KL University (9.81/10 CGPA) working primarily in Java, Python, and TypeScript. I build structured backend APIs, algorithmic systems, multi-tenant database architectures, cloud scheduling simulations, and practical machine learning applications with clean local reproducibility.",
   skills: [
-    // Database
-    { name: "MongoDB", level: 88, category: "Database" },
-    { name: "PostgreSQL", level: 85, category: "Database" },
-    { name: "Database Engineering", level: 88, category: "Database" },
-
-    // AI
-    { name: "Claude", level: 95, category: "AI" },
-    { name: "Codex", level: 90, category: "AI" },
-    { name: "Antigravity", level: 95, category: "AI" },
-    { name: "Vibe Coding", level: 95, category: "AI" },
-
-    // Testing
-    { name: "Swagger", level: 82, category: "Testing" },
-    { name: "Postman", level: 85, category: "Testing" },
-    { name: "Debugging", level: 90, category: "Testing" },
-    { name: "Testing", level: 85, category: "Testing" },
-
-    // IDE
-    { name: "VS Code", level: 90, category: "IDE" },
-    { name: "Cursor", level: 92, category: "IDE" },
-    { name: "Antigravity IDE", level: 95, category: "IDE" },
-    { name: "IntelliJ", level: 80, category: "IDE" },
-
-    // Full Stack
-    { name: "Full Stack Development", level: 92, category: "Full Stack" },
-    { name: "ReactJS & TypeScript", level: 80, category: "Full Stack" },
-    { name: "Python Programming", level: 88, category: "Full Stack" },
-    { name: "C / C++ Algorithms", level: 85, category: "Full Stack" }
-  ],
-  experience: [
     {
-      company: "KL University AI Labs",
-      role: "AI-ML Student Researcher",
-      duration: "Aug 2025 - Present",
-      location: "Andhra Pradesh",
-      description: "Collaborating with senior researchers to model text classification workflows and index campus database resources using embeddings.",
-      responsibilities: [
-        "Built automated python scripts that pre-process and clean raw text documents for vector embeddings ingestion.",
-        "Tested classification models using Scikit-Learn, achieving an 89% accuracy rate on experimental local data.",
-        "Helped code dynamic search components using React and FastAPI to query Indexed research articles."
-      ],
-      achievements: [
-        "Reduced database query search times by 25% by implementing lightweight vector index caching locally.",
-        "Represented the department at the regional AI Student Summit with the classification project."
-      ]
+      category: "Programming Languages",
+      items: ["Java", "Python", "TypeScript", "JavaScript", "C", "SQL"],
     },
     {
-      company: "KL University Coding Association",
-      role: "Technical Team Member",
-      duration: "Sep 2025 - Present",
-      location: "Andhra Pradesh",
-      description: "Assisting in conducting programming workshops, mock hackathons, and resolving bugs for student labs.",
-      responsibilities: [
-        "Mentored 40+ first-year peers in basic C programming structures, pointers, and recursive functions.",
-        "Designed and maintained the registration landing page for the national coding championship using Tailwind CSS."
+      category: "Backend Development",
+      items: [
+        "Spring Boot 3",
+        "Spring Data JPA / Hibernate",
+        "Django 5 & DRF",
+        "FastAPI",
+        "Flask",
+        "Node.js & Express",
+        "REST APIs",
+        "JWT Authentication",
       ],
-      achievements: [
-        "Successfully coordinated the 'CodeQuest 2025' hackathon registration portal, handling 500+ active submissions."
-      ]
-    }
+    },
+    {
+      category: "Frontend Development",
+      items: ["React 18/19", "Next.js 15", "Vite", "Tailwind CSS v4", "Three.js", "Recharts"],
+    },
+    {
+      category: "Databases",
+      items: [
+        "PostgreSQL 16 (Row-Level Security)",
+        "MongoDB",
+        "SQLite",
+        "H2",
+        "Redis",
+        "IndexedDB",
+      ],
+    },
+    {
+      category: "Cloud & DevOps",
+      items: [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Celery & Celery Beat",
+        "Vercel",
+        "Render",
+        "GitHub Actions (basics)",
+      ],
+    },
+    {
+      category: "AI & Machine Learning",
+      items: [
+        "scikit-learn",
+        "XGBoost",
+        "SHAP",
+        "SciPy",
+        "NumPy",
+        "Pandas",
+        "Signal Processing (FFT)",
+      ],
+    },
+    {
+      category: "Computer Science Fundamentals",
+      items: [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "Graph & Network Flow Algorithms",
+        "Dynamic Programming",
+        "NP-Completeness & SAT Solvers",
+        "Discrete Mathematics",
+      ],
+    },
+    {
+      category: "Developer Tools",
+      items: ["Git", "GitHub", "Maven", "pytest", "Postman", "Swagger / OpenAPI", "VS Code", "IntelliJ IDEA"],
+    },
   ],
   projects: [
     {
-      title: "Micro Task Hub",
-      description: "Full-stack task application featuring robust user login, secure JWT authentication, dynamic user role mapping, and responsive tracking specifications.",
-      image: "src/assets/hero.png",
-      technologies: ["React", "Node.js", "Express", "PostgreSQL", "JWT"],
-      github: "https://github.com/bhavanatarun/micro-task-hub",
-      live: "https://taskhub.demo.dev",
-      featured: true
+      id: "finserve-dsa",
+      title: "FinServe-DSA",
+      category: "Java Backend · Algorithms",
+      problem:
+        "Bridges advanced algorithms with financial transaction monitoring, memo signature scanning, and routing optimization through interactive visualizations.",
+      implementation:
+        "Spring Boot 3 REST backend paired with a React 19/TypeScript frontend organizing algorithmic engines across 7 modular Java packages.",
+      achievements: [
+        "Implemented 30+ algorithms including Dinic, Edmonds-Karp, Aho-Corasick, SA-IS suffix arrays, Bitmask DP, Miller-Rabin, Blelloch scan, and 3-SAT.",
+        "Configured H2 (MySQL compatibility mode) and proxied Vite endpoints for zero-setup local reproducibility.",
+      ],
+      technologies: ["Java", "Spring Boot 3", "Spring Data JPA", "H2", "React 19", "TypeScript", "Tailwind CSS"],
+      github: "https://github.com/tarunkartikeya/FinServe-DSA",
     },
     {
-      title: "Interactive UI Report Generator",
-      description: "Full-stack reporting platform that digests structured data telemetry and compiles it dynamically into visual analytics dashboards and reports.",
-      image: "src/assets/hero.png",
-      technologies: ["ReactJS", "Node.js", "Tailwind CSS", "Chart.js"],
-      github: "https://github.com/bhavanatarun/interactive-ui-reports",
-      live: "https://reports.demo.dev",
-      featured: true
+      id: "teamflow",
+      title: "TeamFlow",
+      category: "Multi-Tenant SaaS · Security",
+      problem:
+        "Prevents cross-tenant data leakage and quota race conditions in multi-tenant B2B SaaS platforms with async jobs and subscription billing.",
+      implementation:
+        "Django 5 + DRF backend with PostgreSQL 16 kernel isolation, Celery/Redis background workers, Stripe webhooks, Docker Compose, and React 18 UI.",
+      achievements: [
+        "Enforces FORCE ROW LEVEL SECURITY across all 13 tenant-owned tables (4 CRUD policies each) using invoker-scoped transaction-local context.",
+        "Includes automated RLS policy inventory verification (test_rls_inventory.py) and a 10-thread concurrency quota competition test.",
+      ],
+      technologies: ["Django 5", "PostgreSQL 16", "Celery", "Redis", "Docker", "Stripe", "React 18"],
+      github: "https://github.com/tarunkartikeya/TeamFlow",
+      live: "https://teamflow-seven-rho.vercel.app/",
     },
     {
-      title: "Issue Resolution Dashboard",
-      description: "Full-stack ticketing tracker for real-time diagnostics, support inquiries, and bug reports featuring reactive status updates and sorting layouts.",
-      image: "src/assets/hero.png",
-      technologies: ["React", "Express", "SQLite", "Socket.io"],
-      github: "https://github.com/bhavanatarun/issue-resolver",
-      live: "https://resolver.demo.dev",
-      featured: false
+      id: "spotbatch-cloud-simulator",
+      title: "SpotBatch-Cloud-Simulator",
+      category: "Cloud Computing · Systems",
+      problem:
+        "Models batch workload scheduling on preemptible Spot VMs versus On-Demand VMs without requiring paid cloud infrastructure.",
+      implementation:
+        "FastAPI + SQLAlchemy 2.0 discrete-event simulator with a deterministic seeded virtual clock and a 12-view React 19/TypeScript console.",
+      achievements: [
+        "Implemented 5 distinct scheduling strategies: FCFS, SJF, Priority, Cost-Optimized, and Hybrid Spot + On-Demand escalation.",
+        "Supports periodic checkpointing, preemption rollback recovery, lost-work accounting, CSV/JSON exports, and 5 pytest test modules.",
+      ],
+      technologies: ["FastAPI", "SQLAlchemy 2.0", "Pydantic v2", "SQLite", "React 19", "TypeScript", "Recharts"],
+      github: "https://github.com/tarunkartikeya/SpotBatch-Cloud-Simulator",
     },
     {
-      title: "Service Request Management",
-      description: "Full-stack portal enabling end-users to submit and audit service requests with automated stage progression and email notifications.",
-      image: "src/assets/hero.png",
-      technologies: ["React", "Express", "MongoDB", "Node.js"],
-      github: "https://github.com/bhavanatarun/service-request-portal",
-      live: "https://requests.demo.dev",
-      featured: false
-    }
+      id: "loopdoctor-ai",
+      title: "LoopDoctor-AI",
+      category: "AI/ML · Embedded Systems",
+      problem:
+        "Enables hardware-free simulation and oscillation diagnosis of closed-loop DC motor PID control systems with explainable diagnostics.",
+      implementation:
+        "50 Hz coupled electro-mechanical ODE engine, 23-endpoint Flask API, offline-bundled Three.js 3D digital twin, and C PID reference firmware.",
+      achievements: [
+        "Combines Butterworth filtering, windowed FFT, 9 extracted features, Random Forest classification, rule-based baseline comparison, and safety gating.",
+        "Recorded 1.0000 test macro-F1 vs 0.8711 baseline across 180 held-out simulated samples (3 trained classes) at 0.1874 ms average inference latency.",
+      ],
+      technologies: ["Python", "Flask", "scikit-learn", "SciPy", "Three.js", "Chart.js", "STM32 C"],
+      github: "https://github.com/tarunkartikeya/LoopDoctor-AI",
+    },
+    {
+      id: "satisfybite-3sat",
+      title: "SatisfyBite-3SAT",
+      category: "Algorithms · TypeScript",
+      problem:
+        "Makes NP-complete Boolean satisfiability tangible by reducing restaurant menu and diner dietary constraints into exact 3-CNF.",
+      implementation:
+        "100% client-side React 19/TypeScript laboratory with Tseitin transformation, interactive step-through solver visualization, and DIMACS import/export.",
+      achievements: [
+        "Built 5 SAT solvers from scratch: DPLL, CDCL, WalkSAT, Max-3-SAT, and Brute-Force.",
+        "Includes a Benchmark Arena, Kitchen Ticket assignment mapping, and standard .cnf formula parsing.",
+      ],
+      technologies: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "DPLL / CDCL", "Tseitin 3-CNF"],
+      github: "https://github.com/tarunkartikeya/SatisfyBite-3SAT",
+    },
+    {
+      id: "algotrade",
+      title: "AlgoTrade",
+      category: "Java · Algorithms",
+      problem:
+        "Applies classical graph, sorting, and dynamic programming algorithms to financial route analysis, risk scoring, and portfolio reporting.",
+      implementation:
+        "Modular Java console application processing structured market CSV datasets and exporting automated PDF portfolio reports.",
+      achievements: [
+        "Implemented Dijkstra, Bellman-Ford, Floyd-Warshall, Knapsack, LIS, HeapSort, and MergeSort in Java.",
+        "Integrates CSV ingestion with automated portfolio PDF report generation.",
+      ],
+      technologies: ["Java", "Graph Algorithms", "Dynamic Programming", "CSV", "PDF Reporting"],
+      github: "https://github.com/tarunkartikeya/AlgoTrade",
+    },
   ],
   education: [
     {
-      degree: "B.Tech in Computer Science & Engineering (AI & ML)",
+      degree: "B.Tech in Computer Science and Engineering",
       institution: "KL University, Andhra Pradesh",
-      year: "2025 - Present",
-      score: "9.75 CGPA (1st Year)",
+      year: "2025 – Present",
+      score: "9.81 / 10 CGPA",
       coursework: [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming (Java)",
         "Problem Solving through C",
-        "Data Structures and Algorithms",
-        "Introduction to AI & Machine Learning",
         "Discrete Mathematics",
-        "Object-Oriented Programming (Java)"
-      ]
+        "Introduction to AI & Machine Learning",
+      ],
     },
     {
-      degree: "Intermediate Board (MPC - 98.2%)",
+      degree: "Intermediate (MPC)",
       institution: "Sri Chakra Bhavan, Andhra Pradesh",
-      year: "2023 - 2025",
+      year: "2023 – 2025",
       score: "98.2%",
-      coursework: [
-        "Mathematics (Algebra, Calculus)",
-        "Physics (Mechanics, Electromagnetism)",
-        "Chemistry (Organic, Physical)"
-      ]
+      coursework: ["Mathematics", "Physics", "Chemistry"],
     },
     {
-      degree: "10th Class (SSC Board - 95%)",
-      institution: "Sri Chaitanya Olympiad School, AP",
-      year: "2022 - 2023",
+      degree: "Secondary School Certificate (SSC)",
+      institution: "Sri Chaitanya Olympiad School, Andhra Pradesh",
+      year: "2022 – 2023",
       score: "95%",
-      coursework: [
-        "Mathematics",
-        "General Science",
-        "Social Studies",
-        "English, Telugu"
-      ]
-    }
+      coursework: ["Mathematics", "General Science", "English"],
+    },
   ],
   certifications: [
-    {
-      name: "Flask API Certification",
-      issuer: "Simplilearn",
-      date: "2025",
-      link: "#"
-    },
-    {
-      name: "React + Vite Framework Developer",
-      issuer: "freeCodeCamp",
-      date: "2025",
-      link: "#"
-    },
-    {
-      name: "Responsive Web Design (HTML, CSS, JS)",
-      issuer: "freeCodeCamp",
-      date: "2024",
-      link: "#"
-    },
-    {
-      name: "API Development with .NET",
-      issuer: "Udemy",
-      date: "2025",
-      link: "#"
-    },
-    {
-      name: "VibeCoder Certification",
-      issuer: "Freedom with AI",
-      date: "2026",
-      link: "#"
-    },
-    {
-      name: "Code with AI",
-      issuer: "Outskill",
-      date: "2026",
-      link: "#"
-    },
-    {
-      name: "TechInterpreter Certification",
-      issuer: "HP",
-      date: "2026",
-      link: "#"
-    }
-  ],
-  achievements: [
-    {
-      title: "Quick Learner (School Academics)",
-      category: "Award",
-      description: "Consistent top academic performance throughout schooling, achieving a 95% score in 10th Class (Sri Chaitanya Olympiad) and a 98.2% score in Intermediate (Sri Chakra Bhavan).",
-      stat: {
-        value: "98.2%",
-        label: "Intermediate"
-      }
-    },
-    {
-      title: "Olympiad Competitive Exams Scores",
-      category: "Competition",
-      description: "Placed in the top tier nationally in advanced logical and mathematical talent exams during secondary schooling.",
-      stat: {
-        value: "Top 5%",
-        label: "National Ranking"
-      }
-    },
-    {
-      title: "Global Certifications Holder",
-      category: "Publication",
-      description: "Earned professional credentials and course completions from industry-leading platforms including Simplilearn, freeCodeCamp, Udemy, Outskill, and HP.",
-      stat: {
-        value: "7",
-        label: "Credentials"
-      }
-    }
-  ],
-  interests: [
-    {
-      name: "Competitive Programming",
-      icon: "Cpu",
-      description: "Active problem solver on LeetCode and Codeforces, focusing on graphs, dynamic programming, and search algorithms."
-    },
-    {
-      name: "Generative Algorithms",
-      icon: "Layers",
-      description: "Creating digital art structures and complex fractal designs using math formulas in Processing and Python."
-    },
-    {
-      name: "Chess",
-      icon: "Award",
-      description: "Studying chess theory, standard tactical patterns, and playing active rapid matches online."
-    }
+    { name: "Flask API Certification", issuer: "Simplilearn", date: "2025" },
+    { name: "React + Vite Framework Developer", issuer: "freeCodeCamp", date: "2025" },
+    { name: "Responsive Web Design", issuer: "freeCodeCamp", date: "2024" },
+    { name: "API Development with .NET", issuer: "Udemy", date: "2025" },
   ],
   languages: [
-    { name: "English", proficiency: "Professional", percentage: 90 },
-    { name: "Telugu", proficiency: "Native / Mother Tongue", percentage: 100 },
-    { name: "Hindi", proficiency: "Conversational", percentage: 65 }
+    { name: "English", proficiency: "Professional" },
+    { name: "Telugu", proficiency: "Native" },
+    { name: "Hindi", proficiency: "Conversational" },
   ],
   socials: {
-    github: "https://github.com/klu-2500030890?tab=repositories",
+    github: "https://github.com/tarunkartikeya",
     linkedin: "https://www.linkedin.com/in/bhavana-tarun-bala-anjani-kartikeya-8124a5359/",
-    portfolio: "https://bhavanatarun.dev"
-  }
+    portfolio: "https://mycv-umber.vercel.app/",
+  },
 };
